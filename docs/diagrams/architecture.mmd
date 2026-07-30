@@ -1,0 +1,42 @@
+flowchart LR
+    subgraph FGT["FortiGate NGFW"]
+        direction TB
+        F1["REST API v2\n(system status, sessions, policies)"]
+        F2["Syslog Export\n(traffic / UTM / event logs)"]
+    end
+
+    subgraph CORE["FortiGuardian Core (Docker)"]
+        direction TB
+        SYS["Syslog UDP Listener\n+ Regex Parser\n+ Anomaly Rule Engine"]
+        DB[("SQLite\nevents / health / policies")]
+        REDIS[("Redis\nquery cache")]
+        TOOLS["Tool Layer\n(get_health, get_sessions,\ndetect_intrusions, forecast...)"]
+        MCP["MCP Server\n(stdio, exposes Tool Layer)"]
+        AGENT["Agent Core\nTool-calling loop\n(Claude API / local Ollama)"]
+        PRED["Predictive Engine\nProphet / linear fallback"]
+        REPORT["PDF Report Generator\nAR / EN (reportlab)"]
+        API["FastAPI REST API"]
+    end
+
+    subgraph CLIENTS["Clients"]
+        DASH["Streamlit Dashboard\n(charts, chat, reports)"]
+        MCPCLIENT["External MCP Client\n(e.g. Claude Desktop)"]
+        USER(["Network Operator"])
+    end
+
+    F1 -- "polled" --> TOOLS
+    F2 -- "UDP:5514" --> SYS
+    SYS --> DB
+    TOOLS --> DB
+    TOOLS --> REDIS
+    TOOLS --> PRED
+    TOOLS -.exposed via.-> MCP
+    MCP <--> MCPCLIENT
+    AGENT --> TOOLS
+    AGENT --> API
+    API --> TOOLS
+    API --> REPORT
+    REPORT --> DASH
+    API <--> DASH
+    USER -- "natural language question" --> DASH
+    DASH -- "answer + charts" --> USER

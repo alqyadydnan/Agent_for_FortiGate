@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1200" height="700" fill="#0F1116"/>
+  <rect x="0" y="0" width="220" height="700" fill="#171A21"/>
+  <text x="24" y="46" fill="#E63946" font-size="22" font-weight="bold">🛡 FortiGuardian</text>
+  <text x="30" y="122" fill="#C7CBD1" font-size="13">📊 Overview</text>
+  <rect x="16" y="140" width="188" height="34" rx="6" fill="#B3121D"/>
+  <text x="30" y="162" fill="#ffffff" font-size="13">💬 Ask the Agent</text>
+  <text x="30" y="204" fill="#C7CBD1" font-size="13">🚨 Threats</text>
+  <text x="30" y="244" fill="#C7CBD1" font-size="13">📄 Executive Report</text>
+
+  <text x="250" y="48" fill="#F2F2F2" font-size="24" font-weight="600">Ask FortiGuardian</text>
+  <text x="250" y="72" fill="#8A8F98" font-size="13">مثال: ماذا حدث اليوم؟ / What happened today?</text>
+
+  <!-- User bubble -->
+  <rect x="700" y="110" width="455" height="50" rx="14" fill="#2A2F3B"/>
+  <text x="725" y="141" fill="#F2F2F2" font-size="14">ماذا حدث اليوم؟ هل توجد اتصالات مشبوهة؟</text>
+
+  <!-- Assistant bubble -->
+  <rect x="250" y="180" width="700" height="150" rx="14" fill="#1D212B" stroke="#B3121D" stroke-width="1"/>
+  <text x="275" y="212" fill="#F2F2F2" font-size="14" font-weight="600">🛡 FortiGuardian</text>
+  <text x="275" y="240" fill="#C7CBD1" font-size="13">تم تسجيل 4,812 حدثاً اليوم، منها 7 أحداث شاذة. رُصد محاولة</text>
+  <text x="275" y="262" fill="#C7CBD1" font-size="13">مسح منافذ (port scan) من العنوان 10.0.0.99 عبر 12 منفذاً مختلفاً،</text>
+  <text x="275" y="284" fill="#C7CBD1" font-size="13">وحادثة فيروس واحدة محظورة تلقائياً بواسطة محرك UTM.</text>
+  <text x="275" y="306" fill="#C7CBD1" font-size="13">يُنصح بمراجعة الجهاز 10.0.0.99.</text>
+  <text x="275" y="316" fill="#5A6070" font-size="10" y2="316">Tools used: get_today_summary, detect_intrusions · 812 ms</text>
+
+  <!-- Second turn -->
+  <rect x="750" y="350" width="405" height="50" rx="14" fill="#2A2F3B"/>
+  <text x="775" y="381" fill="#F2F2F2" font-size="14">أي مواقع ويب تم زيارتها اليوم؟</text>
+
+  <rect x="250" y="420" width="700" height="110" rx="14" fill="#1D212B" stroke="#B3121D" stroke-width="1"/>
+  <text x="275" y="452" fill="#F2F2F2" font-size="14" font-weight="600">🛡 FortiGuardian</text>
+  <text x="275" y="480" fill="#C7CBD1" font-size="13">أكثر المواقع زيارة: google.com (312)، office.com (201)،</text>
+  <text x="275" y="502" fill="#C7CBD1" font-size="13">github.com (144)، slack.com (98)، zoom.us (61).</text>
+
+  <!-- Input box -->
+  <rect x="250" y="620" width="900" height="46" rx="10" fill="#1D212B" stroke="#2A2F3B"/>
+  <text x="270" y="648" fill="#5A6070" font-size="13">اسأل عن حالة الشبكة... / Ask about your network...</text>
+</svg>
