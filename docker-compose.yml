@@ -1,0 +1,57 @@
+version: "3.9"
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: fortiguardian-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: fortiguardian-api
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      - REDIS_URL=redis://redis:6379/0
+    ports:
+      - "8000:8000"
+      - "5514:5514/udp"
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      - redis
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile.dashboard
+    container_name: fortiguardian-dashboard
+    restart: unless-stopped
+    environment:
+      - API_BASE_URL=http://api:8000/api/v1
+    ports:
+      - "8501:8501"
+    depends_on:
+      - api
+
+  mcp-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: fortiguardian-mcp
+    restart: unless-stopped
+    env_file: .env
+    command: ["python", "-m", "app.agent.mcp_server"]
+    volumes:
+      - ./data:/app/data
+    stdin_open: true
+    tty: true
+
+volumes:
+  redis_data:
